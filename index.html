@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, princesa 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8739a;
+    --rose-light: #f7b2cb;
+    --rose-deep: #c94b7b;
+    --gold: #d4a855;
+    --gold-light: #f0d080;
+    --cream: #fff5f8;   
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.12);
+    --glass-border: rgba(255,255,255,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #1a0510;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CURSOR ── */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, rgba(232,115,154,0.9), rgba(212,168,85,0.5));
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s;
+    mix-blend-mode: screen;
+    box-shadow: 0 0 15px 5px rgba(232,115,154,0.4);
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    width: 40px; height: 40px;
+    border: 1.5px solid rgba(232,115,154,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+  }
+
+  /* ── CANVAS BACKGROUND ── */
+  #bg-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── PETALS CANVAS ── */
+  #petals-canvas {
+    position: fixed; inset: 0; z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+  }
+
+  /* ── GLASS CARD ── */
+  .glass {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 0 8px 60px rgba(232,115,154,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* ─────────────────────────────────
+     SECTION 1 — HERO
+  ───────────────────────────────── */
+  #hero {
+    text-align: center;
+    gap: 32px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0;
+    animation: fadeDown 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--rose-light) 40%, var(--gold-light) 80%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.6s forwards;
+    max-width: 800px;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.9s forwards;
+  }
+
+  .btn-primary {
+    margin-top: 16px;
+    padding: 18px 48px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose), var(--gold));
+    border: none;
+    border-radius: 60px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1.2s 1.2s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 30px rgba(201,75,123,0.5);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 40px rgba(201,75,123,0.7); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+  }
+  .scroll-indicator span { font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(232,115,154,0.8), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ─────────────────────────────────
+     SECTION 2 — CARTA
+  ───────────────────────────────── */
+  #carta {
+    padding: 100px 24px;
+  }
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(20px);
+  }
+  .section-label.visible { opacity: 1; transform: translateY(0); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, var(--rose-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 48px;
+    opacity: 0;
+    transition: opacity 0.8s 0.1s ease, transform 0.8s 0.1s ease;
+    transform: translateY(20px);
+  }
+  .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .carta-card {
+    max-width: 720px;
+    width: 100%;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s 0.2s ease, transform 0.8s 0.2s ease;
+  }
+  .carta-card.visible { opacity: 1; transform: translateY(0); }
+
+  .carta-card::before {
+    content: '💌';
+    position: absolute;
+    top: -20px; right: 40px;
+    font-size: 3rem;
+    opacity: 0.3;
+  }
+
+  .carta-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.95;
+    color: rgba(255,255,255,0.85);
+    white-space: pre-wrap;
+  }
+  .carta-text .highlight {
+    color: var(--rose-light);
+    font-weight: 500;
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(247,178,203,0.4);
+  }
+  .carta-sign {
+    margin-top: 32px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    text-align: right;
+  }
+  #carta-output { min-height: 200px; }
+
+  /* ─────────────────────────────────
+     SECTION 3 — MOTIVOS
+  ───────────────────────────────── */
+  #motivos { gap: 48px; }
+
+  .motivos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .motivo-card {
+    padding: 40px 24px;
+    text-align: center;
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275), box-shadow 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  .motivo-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .motivo-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 60px rgba(232,115,154,0.3);
+  }
+  .motivo-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(232,115,154,0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .motivo-card:hover::after { opacity: 1; }
+  .motivo-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .motivo-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: #fff; margin-bottom: 8px; }
+  .motivo-msg {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.3s;
+    opacity: 0;
+  }
+  .motivo-card.open .motivo-msg { max-height: 200px; opacity: 1; margin-top: 12px; }
+  .motivo-card.open { background: rgba(232,115,154,0.12) !important; border-color: rgba(232,115,154,0.4) !important; }
+
+  /* ─────────────────────────────────
+     SECTION 4 — MINI JOGO
+  ───────────────────────────────── */
+  #jogo { gap: 32px; }
+
+  .game-container {
+    width: 100%;
+    max-width: 700px;
+    height: 420px;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .game-score {
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #fff;
+    z-index: 10;
+    text-shadow: 0 0 20px rgba(232,115,154,0.8);
+  }
+  .heart-target {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s;
+    animation: heartPop 0.3s ease;
+    z-index: 5;
+    filter: drop-shadow(0 0 8px rgba(232,115,154,0.8));
+  }
+  .heart-target:hover { transform: scale(1.3); }
+  .float-msg {
+    position: absolute;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--rose-light);
+    pointer-events: none;
+    z-index: 20;
+    animation: floatUp 1.2s ease forwards;
+  }
+  .game-win {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(201,75,123,0.3), rgba(26,5,16,0.8));
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+    text-align: center;
+    padding: 24px;
+  }
+  .game-win.show { opacity: 1; pointer-events: all; }
+  .game-win-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff, var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #game-start-btn {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+    border: none; border-radius: 50px;
+    color: #fff; font-size: 0.95rem; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #game-start-btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(201,75,123,0.5); }
+
+  /* ─────────────────────────────────
+     SECTION 5 — SURPRESA
+  ───────────────────────────────── */
+  #surpresa { gap: 40px; }
+
+  .gift-box {
+    font-size: 5rem;
+    cursor: pointer;
+    animation: giftFloat 3s ease-in-out infinite;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 0 30px rgba(212,168,85,0.6));
+    user-select: none;
+  }
+  .gift-box:hover { transform: scale(1.1) rotate(-3deg); }
+  .gift-box.opened { animation: giftBurst 0.5s ease forwards; }
+
+  .surpresa-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-style: italic;
+    text-align: center;
+    max-width: 600px;
+    color: var(--rose-light);
+    line-height: 1.4;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s, transform 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+    text-shadow: 0 0 40px rgba(247,178,203,0.4);
+  }
+  .surpresa-msg.show { opacity: 1; transform: scale(1); }
+
+  /* ─────────────────────────────────
+     SECTION 6 — GALERIA
+  ───────────────────────────────── */
+  #galeria { gap: 48px; overflow: hidden; }
+
+  .gallery-track {
+    display: flex;
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 20px 0;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+
+  .gallery-item {
+    flex: 0 0 280px;
+    height: 380px;
+    border-radius: 20px;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item:hover { transform: scale(1.03); box-shadow: 0 20px 60px rgba(232,115,154,0.3); }
+  .gallery-placeholder {
+    font-size: 3rem;
+    opacity: 0.4;
+  }
+  .gallery-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 0 20px;
+  }
+  .gallery-add-btn {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    width: 36px; height: 36px;
+    background: rgba(232,115,154,0.4);
+    border: 1px solid rgba(232,115,154,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .gallery-add-btn:hover { background: rgba(232,115,154,0.7); transform: scale(1.1); }
+
+  .gallery-controls {
+    display: flex; gap: 12px;
+  }
+  .gallery-btn {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .gallery-btn:hover { background: rgba(232,115,154,0.3); transform: scale(1.1); }
+
+  /* ─────────────────────────────────
+     SECTION 7 — TIMELINE
+  ───────────────────────────────── */
+  #timeline { gap: 48px; }
+
+  .timeline-list {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 28px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--rose), var(--gold), var(--rose), transparent);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+    border: 2px solid var(--rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px rgba(232,115,154,0.4);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-content { flex: 1; padding-top: 12px; }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .timeline-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ─────────────────────────────────
+     SECTION 8 — QUIZ
+  ───────────────────────────────── */
+  #quiz { gap: 48px; }
+
+  .quiz-card {
+    max-width: 620px;
+    width: 100%;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 32px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-option {
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+  }
+  .quiz-option:hover { background: rgba(232,115,154,0.15); border-color: rgba(232,115,154,0.4); transform: translateX(6px); }
+  .quiz-option.correct { background: rgba(100,200,120,0.2); border-color: rgba(100,200,120,0.5); color: #8fffaa; }
+  .quiz-option.wrong { background: rgba(200,80,80,0.2); border-color: rgba(200,80,80,0.4); color: #ff9999; }
+  .quiz-feedback {
+    margin-top: 24px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    min-height: 40px;
+    transition: opacity 0.4s;
+    color: var(--rose-light);
+  }
+  .quiz-progress {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .quiz-score-hearts { font-size: 1.6rem; letter-spacing: 4px; margin-bottom: 8px; }
+  .quiz-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-top: 16px;
+    display: none;
+  }
+
+  /* ─────────────────────────────────
+     SECTION FINAL
+  ───────────────────────────────── */
+  #final {
+    text-align: center;
+    overflow: hidden;
+  }
+  .final-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 5rem);
+    font-weight: 300;
+    font-style: italic;
+    background: linear-gradient(135deg, #fff, var(--rose-light), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+    transform: translateY(30px) scale(0.9);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .final-text.show { opacity: 1; transform: translateY(0) scale(1); }
+  .final-sub {
+    margin-top: 24px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--gold-light);
+    opacity: 0;
+    transition: opacity 1s 0.4s ease;
+    text-shadow: 0 0 40px rgba(240,208,128,0.6);
+  }
+  .final-sub.show { opacity: 1; }
+  .final-cake {
+    font-size: 4rem;
+    margin-top: 32px;
+    opacity: 0;
+    transition: opacity 1s 0.8s ease, transform 1s 0.8s ease;
+    transform: scale(0.5);
+    display: block;
+    animation: none;
+  }
+  .final-cake.show { opacity: 1; transform: scale(1); animation: giftFloat 3s 1.8s ease-in-out infinite; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+  @keyframes heartPop {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-80px); }
+  }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-12px) rotate(-2deg); }
+    66% { transform: translateY(-6px) rotate(2deg); }
+  }
+  @keyframes giftBurst {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.4) rotate(10deg); }
+    60% { transform: scale(0.8) rotate(-5deg); }
+    100% { transform: scale(0) rotate(20deg); opacity: 0; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .carta-card { padding: 32px 24px; }
+    .quiz-card { padding: 32px 20px; }
+    .game-container { height: 340px; }
+    .motivos-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item { flex: 0 0 240px; height: 320px; }
+  }
+
+  /* ── SCROLL REVEAL UTILITY ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Canvases -->
+<canvas id="bg-canvas"></canvas>
+<canvas id="petals-canvas"></canvas>
+
+<!-- ════════════════════════════════
+     SECTION 1 — HERO
+════════════════════════════════ -->
+<section id="hero">
+  <p class="hero-eyebrow">✨ Espero que goste ✨</p>
+  <h1 class="hero-title">Para a minha princesa  ❤️</h1>
+  <p class="hero-sub">Hoje é um dia especial. Um dia para celebrar a pessoa incrível que tu é.</p>
+  <button class="btn-primary" onclick="scrollToNext()">Abrir Meu Presente 🎁</button>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Role para baixo</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 2 — CARTA
+════════════════════════════════ -->
+<section id="carta">
+  <p class="section-label">✉ Com amor</p>
+  <h2 class="section-title">Uma Carta para Você</h2>
+  <div class="glass carta-card">
+    <div id="carta-output" class="carta-text"></div>
+    <div class="carta-sign">Gabriel ❤️</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 3 — MOTIVOS
+════════════════════════════════ -->
+<section id="motivos">
+  <p class="section-label reveal">💖 Por que eu te amo</p>
+  <h2 class="section-title reveal">Tudo o que eu amo em você</h2>
+  <div class="motivos-grid">
+    <div class="glass motivo-card" onclick="toggleMotivo(this)">
+      <div class="motivo-icon">❤️</div>
+      <div class="motivo-title">Seu Sorriso</div>
+      <div class="motivo-msg">O seu sorriso tem o poder de transformar qualquer dia difícil em algo leve e bonito. Quando você sorri, o mundo inteiro fica mais bonito.</div>
+    </div>
+    <div class="glass motivo-card" onclick="toggleMotivo(this)">
+      <div class="motivo-icon">🌹</div>
+      <div class="motivo-title">Seu Carinho</div>
+      <div class="motivo-msg">A forma como você demonstra carinho é única. Cada detalhe, cada gesto, cada palavra — tudo com uma ternura que me faz sentir especial.</div>
+    </div>
+    <div class="glass motivo-card" onclick="toggleMotivo(this)">
+      <div class="motivo-icon">✨</div>
+      <div class="motivo-title">Seu Jeito</div>
+      <div class="motivo-msg">Você tem um jeito de ser que me encanta. A sua personalidade, a sua forma de ver o mundo, o seu senso de humor — tudo isso me apaixona cada vez mais.</div>
+    </div>
+    <div class="glass motivo-card" onclick="toggleMotivo(this)">
+      <div class="motivo-icon">🥰</div>
+      <div class="motivo-title">Sua Companhia</div>
+      <div class="motivo-msg">Estar com você é o meu lugar favorito. Não importa onde estejamos — a sua companhia transforma qualquer momento em uma memória que quero guardar para sempre.</div>
+    </div>
+    <div class="glass motivo-card" onclick="toggleMotivo(this)">
+      <div class="motivo-icon">💌</div>
+      <div class="motivo-title">Sua Personalidade</div>
+      <div class="motivo-msg">Você é forte, inteligente, determinada e ao mesmo tempo doce e sensível. É muito raro encontrar alguém com uma personalidade tão completa e especial como a tua.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 4 — MINI JOGO
+════════════════════════════════ -->
+<section id="jogo">
+  <p class="section-label reveal">🎮 Um joguinho pra você</p>
+  <h2 class="section-title reveal">Capture os Corações</h2>
+  <p class="reveal" style="color:rgba(255,255,255,0.55);font-size:0.9rem;margin-top:-24px;margin-bottom:16px;">Clique nos corações e chegue a 20 pontos para uma surpresa! 💖</p>
+  <div class="glass game-container" id="game-area">
+    <div class="game-score">
+      <span id="score-display">❤️ 0 / 20</span>
+    </div>
+    <div id="game-idle" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:20px;">
+      <div style="font-size:3rem;">💖</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:rgba(255,255,255,0.7);">Pronta para jogar?</p>
+      <button id="game-start-btn" onclick="startGame()">Começar o Jogo ❤️</button>
+    </div>
+    <div class="game-win" id="game-win">
+      <div style="font-size:3rem;margin-bottom:16px;">🎉</div>
+      <div class="game-win-title">Você coletou todos os corações!</div>
+      <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;margin-bottom:24px;">Cada coração representa o quanto eu te amo 💖</p>
+      <button id="game-start-btn" onclick="resetGame()" style="padding:12px 28px;background:linear-gradient(135deg,#c94b7b,#e8739a);border:none;border-radius:50px;color:#fff;cursor:pointer;">Jogar Novamente ✨</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SECTION 5 — SURPRESA
+════════════════════════════════ -->
+<section id="surpresa">
+  <p class="section-label reveal">🎁 Especial para você</p>
+  <h2 class="section-title reveal">Uma Surpresa com Amor</h2>
+  <div id="gift-box" class="gift-box" onclick="openGift()" title="Clique para abrir!">🎁</div>
+  <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);letter-spacing:0.15em;text-transform:uppercase;" class="reveal">↑ Clique no presente</p>
+  <div class="surpresa-msg" id="surpresa-msg">
+    "Meu maior presente é ter você na minha vida."
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════
+     SECTION FINAL
+════════════════════════════════ -->
+<section id="final" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:80px 24px;">
+  <div class="final-text" id="final-t1">Obrigado por existir.</div>
+  <div class="final-sub" id="final-t2">Eu te amo, minha gatinha ❤️</div>
+  <span class="final-cake" id="final-cake">🎂✨</span>
+</section>
+
+<script>
+// ── CURSOR ─────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+  // Particles
+  if (Math.random() < 0.15) createMouseParticle(mouseX, mouseY);
+});
+function animRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button, .motivo-card, .heart-target, .gallery-btn, .quiz-option').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '30px'; cursor.style.height = '30px';
+    cursorRing.style.width = '60px'; cursorRing.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursorRing.style.width = '40px'; cursorRing.style.height = '40px';
+  });
+});
+
+function createMouseParticle(x, y) {
+  const p = document.createElement('div');
+  p.style.cssText = `position:fixed;z-index:9990;pointer-events:none;border-radius:50%;
+    left:${x}px;top:${y}px;transform:translate(-50%,-50%);
+    width:${4 + Math.random()*6}px;height:${4 + Math.random()*6}px;
+    background:${Math.random() > 0.5 ? '#e8739a' : '#d4a855'};
+    opacity:0.8;transition:all 0.8s ease;`;
+  document.body.appendChild(p);
+  requestAnimationFrame(() => {
+    p.style.transform = `translate(${-50 + (Math.random()-0.5)*60}%, ${-50 - 60 - Math.random()*40}%)`;
+    p.style.opacity = '0';
+  });
+  setTimeout(() => p.remove(), 800);
+}
+
+// ── BACKGROUND CANVAS ──────────────────────────────────────────
+const bgCanvas = document.getElementById('bg-canvas');
+const bgCtx = bgCanvas.getContext('2d');
+function resizeBg() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
+resizeBg(); window.addEventListener('resize', resizeBg);
+let bgT = 0;
+function drawBg() {
+  bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+  const W = bgCanvas.width, H = bgCanvas.height;
+  // Deep background
+  const g = bgCtx.createRadialGradient(W*0.5, H*0.5, 0, W*0.5, H*0.5, Math.max(W,H)*0.8);
+  g.addColorStop(0, '#2a0a1a');
+  g.addColorStop(0.5, '#180510');
+  g.addColorStop(1, '#0d020a');
+  bgCtx.fillStyle = g;
+  bgCtx.fillRect(0,0,W,H);
+  // Ambient orbs
+  const orbs = [
+    { x: 0.2, y: 0.3, r: 0.35, c: 'rgba(201,75,123,0.12)', dx: 0.0003, dy: 0.0002 },
+    { x: 0.8, y: 0.7, r: 0.4, c: 'rgba(212,168,85,0.07)', dx: -0.0002, dy: 0.0003 },
+    { x: 0.5, y: 0.5, r: 0.5, c: 'rgba(247,178,203,0.05)', dx: 0.0001, dy: -0.0001 },
+  ];
+  orbs.forEach((o, i) => {
+    const ox = (Math.sin(bgT * o.dx * 1000 + i) * 0.1 + o.x) * W;
+    const oy = (Math.cos(bgT * o.dy * 1000 + i) * 0.1 + o.y) * H;
+    const gr = bgCtx.createRadialGradient(ox,oy,0,ox,oy,o.r*Math.max(W,H));
+    gr.addColorStop(0, o.c);
+    gr.addColorStop(1,'transparent');
+    bgCtx.fillStyle = gr;
+    bgCtx.fillRect(0,0,W,H);
+  });
+  bgT += 0.016;
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ── PETALS CANVAS ──────────────────────────────────────────────
+const petalCanvas = document.getElementById('petals-canvas');
+const petalCtx = petalCanvas.getContext('2d');
+function resizePetals() { petalCanvas.width = window.innerWidth; petalCanvas.height = window.innerHeight; }
+resizePetals(); window.addEventListener('resize', resizePetals);
+
+const PETALS = [];
+const PETAL_EMOJIS = ['🌸','🌺','🌹','💐','🏵'];
+const PETAL_COUNT = 28;
+for (let i = 0; i < PETAL_COUNT; i++) {
+  PETALS.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight - window.innerHeight,
+    size: 14 + Math.random() * 16,
+    speed: 0.6 + Math.random() * 1.2,
+    drift: (Math.random() - 0.5) * 0.8,
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.03,
+    emoji: PETAL_EMOJIS[Math.floor(Math.random() * PETAL_EMOJIS.length)],
+    opacity: 0.4 + Math.random() * 0.5,
+  });
+}
+function drawPetals() {
+  petalCtx.clearRect(0,0,petalCanvas.width,petalCanvas.height);
+  PETALS.forEach(p => {
+    petalCtx.save();
+    petalCtx.globalAlpha = p.opacity;
+    petalCtx.translate(p.x, p.y);
+    petalCtx.rotate(p.rot);
+    petalCtx.font = p.size + 'px serif';
+    petalCtx.fillText(p.emoji, -p.size/2, p.size/2);
+    petalCtx.restore();
+    p.y += p.speed;
+    p.x += p.drift + Math.sin(p.y * 0.01) * 0.5;
+    p.rot += p.rotSpeed;
+    if (p.y > petalCanvas.height + 40) {
+      p.y = -40;
+      p.x = Math.random() * petalCanvas.width;
+    }
+  });
+  requestAnimationFrame(drawPetals);
+}
+drawPetals();
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal, .section-label, .section-title, .carta-card, .motivo-card, .timeline-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+// Add stagger to motivo cards
+document.querySelectorAll('.motivo-card').forEach((c, i) => {
+  c.style.transitionDelay = `${i * 0.1}s`;
+});
+document.querySelectorAll('.timeline-item').forEach((c, i) => {
+  c.style.transitionDelay = `${i * 0.15}s`;
+});
+
+// ── SCROLL TO NEXT ──────────────────────────────────────────────
+function scrollToNext() {
+  document.getElementById('carta').scrollIntoView({ behavior: 'smooth' });
+  // Burst effect
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.style.cssText = `position:fixed;z-index:9990;pointer-events:none;font-size:${1.5+Math.random()}rem;
+        left:${30+Math.random()*40}vw;top:${30+Math.random()*30}vh;
+        transition:all 1.2s ease;opacity:1;`;
+      h.textContent = '💖';
+      document.body.appendChild(h);
+      requestAnimationFrame(() => {
+        h.style.transform = `translate(${(Math.random()-0.5)*200}px,${-100-Math.random()*150}px) rotate(${(Math.random()-0.5)*40}deg)`;
+        h.style.opacity = '0';
+      });
+      setTimeout(() => h.remove(), 1300);
+    }, i * 80);
+  }
+}
+
+// ── CARTA TYPEWRITER ──────────────────────────────────────────
+const cartaText = `Oii, gatinha! Tudo bem? Espero que sim. 💖
+
+Vou começar te pedindo desculpas pelo atraso, mas, como tu sabe, eu estava com muitas coisas para fazer. Então pensei em uma forma diferente de te desejar um feliz aniversário e comemorar mais um ano da tua vida.
+
+Feliz aniversário, meu amor! Te desejo muita saúde, paz, felicidade e tudo de melhor que a vida pode proporcionar. Espero que tu sempre consiga alcançar todos os teus sonhos e te tornar a profissional que deseja ser.
+
+Pode contar comigo para tudo o que precisar, independentemente do que seja. Sempre estarei ao teu lado, nos momentos bons e também nos difíceis.
+
+Mesmo que a gente se conheça há relativamente pouco tempo, a verdade é que parece que eu te conheço há muito mais. Tu é exatamente o tipo de pessoa que eu sempre quis ter na minha vida. Tenho a sensação de que Deus te colocou no meu caminho no momento em que eu mais precisava, e sou muito grato por ter você comigo.
+
+Obrigado por cada conversa, por cada risada, pelo teu carinho e pela forma como tu deixa meus dias mais felizes.
+
+Eu te amo muito, Rebeka. ❤️
+
+Aproveita bastante o teu dia, porque ele é todo teu. Que esse novo ciclo seja repleto de conquistas, alegrias, momentos inesquecíveis e sonhos realizados.
+
+Nunca esqueces o quanto tu é especial para mim.
+
+Feliz aniversário, minha gatinha. 💕✨`;
+
+const highlights = ['Eu te amo muito, Rebeka. ❤️', 'Nunca esqueces o quanto tu é especial para mim.'];
+let cartaStarted = false;
+let cartaObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !cartaStarted) {
+      cartaStarted = true;
+      typewriteCarta();
+    }
+  });
+}, { threshold: 0.3 });
+cartaObserver.observe(document.getElementById('carta'));
+
+function typewriteCarta() {
+  const el = document.getElementById('carta-output');
+  let i = 0;
+  const delay = 18;
+  function type() {
+    if (i <= cartaText.length) {
+      let raw = cartaText.slice(0, i);
+      let html = raw;
+      highlights.forEach(h => {
+        html = html.replace(h, `<span class="highlight">${h}</span>`);
+      });
+      el.innerHTML = html;
+      i++;
+      setTimeout(type, delay);
+    }
+  }
+  type();
+}
+
+// ── MOTIVOS ──────────────────────────────────────────────────
+function toggleMotivo(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.motivo-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+  // Pop hearts
+  if (!wasOpen) {
+    const rect = card.getBoundingClientRect();
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => createHeart(rect.left + rect.width/2, rect.top), i * 60);
+    }
+  }
+}
+
+function createHeart(x, y) {
+  const h = document.createElement('div');
+  h.textContent = ['❤️','💖','💕','💗'][Math.floor(Math.random()*4)];
+  h.style.cssText = `position:fixed;z-index:9990;pointer-events:none;font-size:${0.8+Math.random()*0.8}rem;
+    left:${x}px;top:${y}px;transform:translate(-50%,-50%);
+    transition:all 0.9s ease;opacity:1;`;
+  document.body.appendChild(h);
+  requestAnimationFrame(() => {
+    h.style.transform = `translate(${-50+(Math.random()-0.5)*80}%,${-50-60-Math.random()*80}%)`;
+    h.style.opacity = '0';
+  });
+  setTimeout(() => h.remove(), 950);
+}
+
+// ── MINI JOGO ──────────────────────────────────────────────────
+let gameScore = 0, gameActive = false, gameInterval = null;
+const gameMsgs = ['Eu te amo ❤️', 'Você é especial 💖', 'Você é incrível ✨', 'Meu amor ❤️'];
+
+function startGame() {
+  document.getElementById('game-idle').style.display = 'none';
+  gameScore = 0; gameActive = true;
+  updateScore();
+  spawnHearts();
+}
+function updateScore() {
+  document.getElementById('score-display').textContent = `❤️ ${gameScore} / 20`;
+}
+function spawnHearts() {
+  if (!gameActive) return;
+  const area = document.getElementById('game-area');
+  const rect = area.getBoundingClientRect();
+  const maxHearts = 5;
+  const existing = area.querySelectorAll('.heart-target').length;
+  if (existing < maxHearts) {
+    const h = document.createElement('div');
+    h.className = 'heart-target';
+    const heartEmojis = ['❤️','💖','💗','💕','💓','💝'];
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left = (8 + Math.random() * 80) + '%';
+    h.style.top = (15 + Math.random() * 70) + '%';
+    h.addEventListener('click', function(e) {
+      if (!gameActive) return;
+      gameScore++;
+      updateScore();
+      // Float msg
+      const msg = document.createElement('div');
+      msg.className = 'float-msg';
+      msg.textContent = gameMsgs[Math.floor(Math.random()*gameMsgs.length)];
+      const hr = this.getBoundingClientRect();
+      const ar = area.getBoundingClientRect();
+      msg.style.left = (hr.left - ar.left) + 'px';
+      msg.style.top = (hr.top - ar.top) + 'px';
+      area.appendChild(msg);
+      setTimeout(() => msg.remove(), 1200);
+      this.style.transform = 'scale(0)';
+      this.style.transition = 'transform 0.2s';
+      setTimeout(() => this.remove(), 200);
+      if (gameScore >= 20) { gameActive = false; showGameWin(); }
+    });
+    area.appendChild(h);
+  }
+  // Remove old hearts that weren't clicked
+  const hearts = area.querySelectorAll('.heart-target');
+  if (hearts.length > maxHearts) hearts[0].remove();
+  setTimeout(spawnHearts, 400);
+}
+function showGameWin() {
+  document.getElementById('game-win').classList.add('show');
+  launchConfetti();
+}
+function resetGame() {
+  document.getElementById('game-win').classList.remove('show');
+  document.querySelectorAll('.heart-target').forEach(h => h.remove());
+  gameScore = 0; gameActive = true;
+  updateScore();
+  spawnHearts();
+}
+
+// ── SURPRESA / GIFT ──────────────────────────────────────────
+let giftOpened = false;
+function openGift() {
+  if (giftOpened) return;
+  giftOpened = true;
+  document.getElementById('gift-box').classList.add('opened');
+  setTimeout(() => {
+    document.getElementById('surpresa-msg').classList.add('show');
+    launchConfetti();
+    launchFireworks();
+    // Extra petals burst
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => addBurstPetal(), i * 60);
+    }
+  }, 500);
+}
+function addBurstPetal() {
+  const p = document.createElement('div');
+  p.style.cssText = `position:fixed;z-index:9985;pointer-events:none;font-size:${1+Math.random()*1.5}rem;
+    left:${20+Math.random()*60}vw;top:${30+Math.random()*20}vh;
+    transition:all ${1+Math.random()*0.8}s ease;opacity:0.9;`;
+  p.textContent = ['🌸','🌺','💖','✨','🌹'][Math.floor(Math.random()*5)];
+  document.body.appendChild(p);
+  requestAnimationFrame(() => {
+    p.style.transform = `translate(${(Math.random()-0.5)*300}px,${-100-Math.random()*200}px) rotate(${Math.random()*360}deg)`;
+    p.style.opacity = '0';
+  });
+  setTimeout(() => p.remove(), 2000);
+}
+
+// ── GALLERY ──────────────────────────────────────────────────
+function scrollGallery(dir) {
+  const track = document.getElementById('gallery-track');
+  track.scrollBy({ left: dir * 300, behavior: 'smooth' });
+}
+// Allow adding photos
+document.querySelectorAll('.gallery-add-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*';
+    input.onchange = (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (re) => {
+        const card = btn.parentElement;
+        card.style.backgroundImage = `url(${re.result})`;
+        card.style.backgroundSize = 'cover';
+        card.style.backgroundPosition = 'center';
+        card.querySelector('.gallery-placeholder').style.display = 'none';
+        card.querySelector('.gallery-label').style.display = 'none';
+        btn.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  });
+});
+
+// ── QUIZ ──────────────────────────────────────────────────────
+const quizData = [
+  {
+    q: 'Qual a minha cor favorita?',
+    opts: ['Vermelho', 'Azul', 'Verde', 'Rosa'],
+    correct: 3,
+    fb: '💙 Azul é uma cor linda também, mas acho que você sabe a resposta!'
+  },
+  {
+    q: 'Quem se apaixonou primeiro?',
+    opts: ['Você, Rebeka', 'Gabriel', 'Os dois ao mesmo tempo', 'Ainda estou descobrindo'],
+    correct: 1,
+    fb: '💖 Claro que fui eu! Como poderia ser diferente com você?'
+  },
+  {
+    q: 'Qual nosso apelido favorito?',
+    opts: ['Amor', 'Gatinha', 'Bebê', 'Princesa'],
+    correct: 1,
+    fb: '🥰 Gatinha! Como você poderia esquecer?'
+  }
+];
+let quizIdx = 0, quizScore = 0;
+function renderQuiz() {
+  if (quizIdx >= quizData.length) {
+    showQuizFinal();
+    return;
+  }
+  const q = quizData[quizIdx];
+  document.getElementById('quiz-progress').textContent = `Pergunta ${quizIdx+1} de ${quizData.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = o;
+    btn.onclick = () => answerQuiz(i, q.correct, q.fb, btn, opts);
+    opts.appendChild(btn);
+  });
+}
+function answerQuiz(chosen, correct, fb, btn, opts) {
+  opts.querySelectorAll('.quiz-option').forEach(b => b.style.pointerEvents = 'none');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quiz-feedback').textContent = '✅ Acertou! ' + gameMsgs[Math.floor(Math.random()*gameMsgs.length)];
+    for (let i = 0; i < 6; i++) setTimeout(() => createHeart(window.innerWidth/2, window.innerHeight/2), i*80);
+  } else {
+    btn.classList.add('wrong');
+    opts.querySelectorAll('.quiz-option')[correct].classList.add('correct');
+    document.getElementById('quiz-feedback').textContent = '❌ ' + fb;
+  }
+  updateQuizHearts();
+  setTimeout(() => { quizIdx++; renderQuiz(); }, 1800);
+}
+function updateQuizHearts() {
+  const h = ['🤍','🤍','🤍'];
+  for (let i = 0; i < quizScore; i++) h[i] = '❤️';
+  document.getElementById('quiz-hearts').textContent = h.join('');
+}
+function showQuizFinal() {
+  document.getElementById('quiz-options').innerHTML = '';
+  document.getElementById('quiz-question').textContent = '';
+  document.getElementById('quiz-progress').textContent = `Você acertou ${quizScore} de ${quizData.length}!`;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-final').style.display = 'block';
+  for (let i = 0; i < 15; i++) setTimeout(() => createHeart(window.innerWidth/2, window.innerHeight/2), i*100);
+}
+renderQuiz();
+
+// ── FINAL SECTION ──────────────────────────────────────────────
+const finalObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => document.getElementById('final-t1').classList.add('show'), 300);
+      setTimeout(() => document.getElementById('final-t2').classList.add('show'), 1800);
+      setTimeout(() => {
+        document.getElementById('final-cake').classList.add('show');
+        launchConfetti();
+      }, 3200);
+    }
+  });
+}, { threshold: 0.5 });
+finalObserver.observe(document.getElementById('final'));
+
+// ── CONFETTI ──────────────────────────────────────────────────
+function launchConfetti() {
+  const colors = ['#e8739a','#d4a855','#f7b2cb','#f0d080','#fff','#c94b7b'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      const size = 6 + Math.random() * 8;
+      c.style.cssText = `position:fixed;z-index:9988;pointer-events:none;border-radius:${Math.random()>0.5?'50%':'2px'};
+        width:${size}px;height:${size}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${Math.random()*100}vw;top:-10px;
+        transition:all ${1.5+Math.random()*1.5}s cubic-bezier(0.25,0.46,0.45,0.94);
+        opacity:1;`;
+      document.body.appendChild(c);
+      requestAnimationFrame(() => {
+        c.style.transform = `translate(${(Math.random()-0.5)*200}px, ${window.innerHeight + 50}px) rotate(${Math.random()*720}deg)`;
+        c.style.opacity = '0';
+      });
+      setTimeout(() => c.remove(), 3000);
+    }, i * 25);
+  }
+}
+
+function launchFireworks() {
+  const emojis = ['✨','💫','⭐','🌟','💥'];
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const f = document.createElement('div');
+      f.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      f.style.cssText = `position:fixed;z-index:9989;pointer-events:none;font-size:${1+Math.random()*1.5}rem;
+        left:${20+Math.random()*60}vw;top:${20+Math.random()*40}vh;
+        transition:all 0.9s ease;opacity:1;`;
+      document.body.appendChild(f);
+      requestAnimationFrame(() => {
+        f.style.transform = `translate(${(Math.random()-0.5)*150}px,${-50-Math.random()*100}px) scale(1.5)`;
+        f.style.opacity = '0';
+      });
+      setTimeout(() => f.remove(), 1000);
+    }, i * 100);
+  }
+}
+</script>
+</body>
+</html>
